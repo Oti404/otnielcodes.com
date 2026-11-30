@@ -2,10 +2,27 @@
   {
     "name": "car-world-mhp",
     "description": "Aplicație web full-stack pentru lumea auto: catalog, căutare și conturi de utilizator.",
-    "technologies": ["Angular", "Node.js", "PostgreSQL"],
+    "technologies": [
+      "Angular",
+      "Node.js",
+      "PostgreSQL"
+    ],
     "liveUrl": "https://carworld.otnielcodes.com",
     "repoUrl": "https://github.com/Oti404/car-world",
     "image": null,
+    "status": "live"
+  },
+  {
+    "name": "tablouri-bidimensionale",
+    "description": "Primul meu site, făcut în liceu: o lecție despre matrice, de la teorie și operații la probleme de BAC în C++.",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://matrix.otnielcodes.com",
+    "repoUrl": "https://github.com/Oti404/website-tablouri_bidimensionale",
+    "image": "assets/projects/matrix.webp",
     "status": "live"
   }
 ]
