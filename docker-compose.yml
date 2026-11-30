@@ -1,0 +1,26 @@
+# docker-compose.yml pentru landing (otnielcodes.com). CI-ul îl trimite serverului la fiecare deploy,
+# iar serverul îl validează (otnielcodes-infra: deploy/lib/validate_compose.py).
+# Fără ports și fără build: Caddy ajunge la landing prin rețeaua caddy_default (alias landing-frontend).
+name: landing
+
+services:
+  frontend:
+    image: ghcr.io/oti404/otnielcodes.com-frontend:${TAG:?TAG lipsește (îl setează deploy.sh)}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      # 127.0.0.1, nu localhost: pe Alpine, localhost poate rezolva la ::1, unde nginx nu ascultă.
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      caddy_default:
+        aliases: [landing-frontend]
+
+networks:
+  caddy_default:
+    external: true

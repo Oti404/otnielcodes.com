@@ -1,0 +1,14 @@
+node_modules
+dist
+.angular
+.git
+.github
+.vscode
+.idea
+*.md
+docker-compose.yml
+Dockerfile
+.dockerignore
+npm-debug.log*
+.DS_Store
+Thumbs.db
