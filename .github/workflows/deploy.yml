@@ -77,6 +77,12 @@ jobs:
           printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' | sed '/^[[:space:]]*$/d' > ~/.ssh/known_hosts
+          # Diagnostic, fără date secrete: amprenta host key-ului e publică (oricine o poate afla cu ssh-keyscan).
+          echo "DEPLOY_HOST: ${#host} caractere · known_hosts: $(wc -l < ~/.ssh/known_hosts) linie(i)"
+          ssh-keygen -lf ~/.ssh/known_hosts \
+            || { echo "::error::DEPLOY_KNOWN_HOSTS nu conține o linie validă. Pune linia din otnielcodes-infra/ssh/known_hosts."; exit 1; }
+          ssh-keygen -F "$host" -f ~/.ssh/known_hosts > /dev/null \
+            || { echo "::error::DEPLOY_KNOWN_HOSTS nu conține cheia pentru DEPLOY_HOST (linia trebuie să înceapă cu IP-ul din DEPLOY_HOST)."; exit 1; }
           # Serverul decide proiectul (din cheie); noi trimitem doar SHA-ul și compose-ul.
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             "deploy@$host" "$GITHUB_SHA" < docker-compose.yml
