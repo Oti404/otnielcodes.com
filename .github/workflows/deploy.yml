@@ -71,10 +71,12 @@ jobs:
           for v in DEPLOY_HOST DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
             [ -n "${!v}" ] || { echo "::error::Lipsește secretul $v"; exit 1; }
           done
+          # Secretele copiate de pe Windows pot avea \r (CRLF) sau un newline la final: le curățăm.
+          host=$(printf '%s' "$DEPLOY_HOST" | tr -d '[:space:]')
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' | sed '/^[[:space:]]*$/d' > ~/.ssh/known_hosts
           # Serverul decide proiectul (din cheie); noi trimitem doar SHA-ul și compose-ul.
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-            "deploy@$DEPLOY_HOST" "$GITHUB_SHA" < docker-compose.yml
+            "deploy@$host" "$GITHUB_SHA" < docker-compose.yml
