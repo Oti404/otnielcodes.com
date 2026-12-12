@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-12T01:11:35.937Z",
+  "projects": {
+    "wearwise": {
+      "up": true,
+      "code": 200,
+      "ms": 463
+    },
+    "car-world-mhp": {
+      "up": true,
+      "code": 200,
+      "ms": 479
+    },
+    "tablouri-bidimensionale": {
+      "up": true,
+      "code": 200,
+      "ms": 609
+    }
+  }
+}
