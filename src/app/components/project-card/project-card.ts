@@ -41,6 +41,16 @@ export class ProjectCard {
 
   protected readonly title = computed(() => this.project().title || this.project().name);
 
+  /** "Smart City Parking System" → "SCP": the cover shown when a project has no screenshot. */
+  protected readonly initials = computed(() =>
+    this.title()
+      .split(/[\s-]+/)
+      .filter((word) => /^\p{L}/u.test(word))
+      .slice(0, 3)
+      .map((word) => word[0].toUpperCase())
+      .join(''),
+  );
+
   /** "Nov 2025 – Oct 2026", "Mar 2026 – present", or null when there is no start date. */
   protected readonly period = computed(() => {
     const { startDate, endDate } = this.project();

@@ -2,6 +2,8 @@
 <article class="card" [class.card--wip]="p.status === 'wip'">
   @if (p.image) {
     <img class="card__image" [src]="p.image" alt="Screenshot of {{ title() }}" width="640" height="360" loading="lazy" decoding="async" />
+  } @else {
+    <div class="card__cover" aria-hidden="true">{{ initials() }}</div>
   }
 
   <div class="card__body">
