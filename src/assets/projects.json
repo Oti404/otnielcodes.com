@@ -1,5 +1,33 @@
 [
   {
+    "name": "neurovibe",
+    "description": "Platformă de învățare care transformă lecțiile în texte clare, audio și activități, cu ajutorul unui model AI. Proiect de echipă.",
+    "technologies": [
+      "React",
+      "FastAPI",
+      "PostgreSQL",
+      "Gemini"
+    ],
+    "liveUrl": "https://neurovibe.otnielcodes.com",
+    "repoUrl": "https://github.com/DTAboss/NeuroVibe",
+    "image": "assets/projects/neurovibe.webp",
+    "status": "live"
+  },
+  {
+    "name": "barkbyte",
+    "description": "Comunitate pentru proprietarii de câini din Cluj-Napoca: playdate-uri, plimbări în grup, chat, harta locurilor dog-friendly și evidența îngrijirii. Proiect de echipă (8 studenți).",
+    "technologies": [
+      "Angular",
+      "Express",
+      "Prisma",
+      "PostgreSQL"
+    ],
+    "liveUrl": "https://barkbyte.otnielcodes.com",
+    "repoUrl": "https://github.com/Oti404/proiect_colectiv_g02_c",
+    "image": "assets/projects/barkbyte.webp",
+    "status": "live"
+  },
+  {
     "name": "wearwise",
     "description": "Marketplace de haine second-hand cu swipe: un model AI verifică fiecare poză urcată și recunoaște tipul hainei.",
     "technologies": [
