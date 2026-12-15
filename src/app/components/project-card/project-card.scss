@@ -133,6 +133,12 @@
   }
 }
 
+.card__badge--award {
+  border-color: var(--neon-amber);
+  background: color-mix(in srgb, var(--neon-amber) 10%, transparent);
+  color: var(--neon-amber);
+}
+
 .card__live {
   border-color: color-mix(in srgb, var(--ok) 40%, transparent);
   color: var(--ok);

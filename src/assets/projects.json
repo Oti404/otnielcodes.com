@@ -1,7 +1,7 @@
 [
   {
     "name": "warren",
-    "description": "Aplicație Android care îi arată părintelui când feed-ul copilului de pe TikTok, YouTube Shorts sau Instagram Reels alunecă spre conținut îngrijorător. Analiza se face pe telefon, iar alertele sunt criptate end-to-end. Proiect de echipă, construit la Hermes Hackathon.",
+    "description": "Aplicație Android care îi arată părintelui când feed-ul copilului de pe TikTok, YouTube Shorts sau Instagram Reels alunecă spre conținut îngrijorător. Analiza se face pe telefon, iar alertele sunt criptate end-to-end. Proiect de echipă care a câștigat locul 2 la Hermes Hackathon.",
     "technologies": [
       "Kotlin",
       "Jetpack Compose",
@@ -11,7 +11,8 @@
     "liveUrl": "https://warren.otnielcodes.com",
     "repoUrl": "https://github.com/Shaulinii/Warren",
     "image": "assets/projects/warren.webp",
-    "status": "live"
+    "status": "live",
+    "award": "Locul 2 · Hermes Hackathon"
   },
   {
     "name": "neurovibe",

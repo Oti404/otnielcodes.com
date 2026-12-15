@@ -8,6 +8,9 @@
     <div class="card__head">
       <h3 class="card__title">{{ p.name }}</h3>
       <div class="card__meta">
+        @if (p.award) {
+          <span class="card__badge card__badge--award">🏆 {{ p.award }}</span>
+        }
         @if (statusLabel(); as label) {
           <span class="card__badge" [attr.data-status]="p.status">{{ label }}</span>
         }

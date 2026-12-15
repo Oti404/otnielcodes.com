@@ -12,6 +12,8 @@ export interface Project {
   image?: string | null;
   /** Stadiul proiectului, setat manual. Lipsă = "live". */
   status?: ProjectStatus | null;
+  /** Distincție opțională, afișată ca insignă (ex. „Locul 2 · Hermes Hackathon”). */
+  award?: string | null;
 }
 
 /** Rezultatul verificării automate (status.json, generat de .github/workflows/status.yml). */
