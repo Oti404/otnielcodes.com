@@ -71,13 +71,13 @@
     "status": "live",
     "startDate": "2026-10",
     "contributors": [
-      { "name": "Tibi" },
-      { "name": "Gabriel F." },
-      { "name": "Gabriel G." },
-      { "name": "Sebastian" },
-      { "name": "Cătălin" },
-      { "name": "Dan" },
-      { "name": "Vlad" }
+      { "name": "Tibi", "url": "https://github.com/Tiby11" },
+      { "name": "Gabriel Feraru", "url": "https://www.linkedin.com/in/gabriel-feraru/" },
+      { "name": "Gabriel Ghiorghita", "url": "https://github.com/GabrielGhi27" },
+      { "name": "Sebastian Jiglău", "url": "https://www.linkedin.com/in/sebastian-jiglau-24bb09392/" },
+      { "name": "Cătălin Popa", "url": "https://github.com/catapopa1" },
+      { "name": "Dan Pop", "url": "https://github.com/dannutz26" },
+      { "name": "Vlad Pușcaș", "url": "https://github.com/puscasvlad388-lgtm" }
     ]
   },
   {
