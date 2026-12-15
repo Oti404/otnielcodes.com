@@ -44,7 +44,7 @@
   },
   {
     "name": "wearwise",
-    "description": "Marketplace de haine second-hand cu swipe: un model AI verifică fiecare poză urcată și recunoaște tipul hainei.",
+    "description": "Marketplace de haine second-hand cu swipe: un model AI verifică fiecare poză urcată și recunoaște tipul hainei. Semifinalist la Innovation Labs 2026.",
     "technologies": [
       "Expo (React Native Web)",
       "Express",
@@ -54,7 +54,8 @@
     "liveUrl": "https://wearwise.otnielcodes.com",
     "repoUrl": "https://github.com/Oti404/wearwise",
     "image": "assets/projects/wearwise.webp",
-    "status": "live"
+    "status": "live",
+    "award": "Semifinalist · Innovation Labs 2026"
   },
   {
     "name": "car-world-mhp",
