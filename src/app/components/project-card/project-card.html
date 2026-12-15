@@ -1,13 +1,16 @@
 @let p = project();
 <article class="card" [class.card--wip]="p.status === 'wip'">
   @if (p.image) {
-    <img class="card__image" [src]="p.image" alt="Screenshot of {{ p.name }}" width="640" height="360" loading="lazy" decoding="async" />
+    <img class="card__image" [src]="p.image" alt="Screenshot of {{ title() }}" width="640" height="360" loading="lazy" decoding="async" />
   }
 
   <div class="card__body">
     <div class="card__head">
-      <h3 class="card__title">{{ p.name }}</h3>
+      <h3 class="card__title">{{ title() }}</h3>
       <div class="card__meta">
+        @if (period(); as range) {
+          <span class="card__period">{{ range }}</span>
+        }
         @if (p.award) {
           <span class="card__badge card__badge--award">🏆 {{ p.award }}</span>
         }
@@ -32,10 +35,40 @@
 
     <p class="card__description">{{ p.description }}</p>
 
+    @if (p.details?.length) {
+      <details class="card__details">
+        <summary>What I built</summary>
+        <ul>
+          @for (line of p.details; track line) {
+            <li>{{ line }}</li>
+          }
+        </ul>
+      </details>
+    }
+
+    @if (p.contributors?.length) {
+      <p class="card__team">
+        <span class="card__team-label">With</span>
+        @for (c of p.contributors; track c.name; let last = $last) {
+          @if (c.url) {
+            <a [href]="c.url" target="_blank" rel="noopener noreferrer">{{ c.name }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+          } @else {
+            <span>{{ c.name }}</span>
+          }
+          @if (!last) {<span aria-hidden="true">, </span>}
+        }
+      </p>
+    }
+
     @if (p.technologies.length) {
       <ul class="card__tags" aria-label="Technologies">
-        @for (tech of p.technologies; track tech) {
+        @for (tech of visibleTags(); track tech) {
           <li>{{ tech }}</li>
+        }
+        @if (hiddenTags().length) {
+          <li class="card__tags-more" [attr.title]="hiddenTags().join(', ')">
+            +{{ hiddenTags().length }}<span class="visually-hidden">: {{ hiddenTags().join(', ') }}</span>
+          </li>
         }
       </ul>
     }
@@ -43,12 +76,12 @@
     <div class="card__links">
       @if (p.liveUrl) {
         <a class="btn btn--live" [href]="p.liveUrl" target="_blank" rel="noopener noreferrer">
-          Live<span class="visually-hidden">: {{ p.name }} (opens in a new tab)</span>
+          Live<span class="visually-hidden">: {{ title() }} (opens in a new tab)</span>
         </a>
       }
       @if (p.repoUrl) {
         <a class="btn" [href]="p.repoUrl" target="_blank" rel="noopener noreferrer">
-          Source code<span class="visually-hidden">: {{ p.name }} (opens in a new tab)</span>
+          Source code<span class="visually-hidden">: {{ title() }} (opens in a new tab)</span>
         </a>
       }
     </div>

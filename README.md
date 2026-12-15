@@ -12,8 +12,12 @@ npm run build             # dist/otnielcodes-landing/browser
 
 ## Cardurile
 
-`src/assets/projects.json`: `name`, `description`, `technologies`, `liveUrl`, `repoUrl`, `image` (opțional, 16:9, în
-`src/assets/projects/`) și `status` (`live` | `beta` | `wip` | `archived`).
+`src/assets/projects.json` e **sursa unică** pentru proiecte: îl citește și otniel-iacob.com (backend-ul îl preia
+și îl ține în cache o oră). Câmpuri: vezi `src/app/models/project.ts`. Pe scurt: `name` (slug), `title`, `description`
+(scurtă), `details` (bullet-uri, „What I built”), `technologies` (în ordinea importanței), `liveUrl`, `repoUrl`,
+`image` (16:9, în `src/assets/projects/`), `status` (`live` | `beta` | `wip` | `completed` | `archived`), `award`,
+`startDate`/`endDate` (`YYYY-MM`), `contributors` (`{ name, url }`), `catalog: false` (ascuns aici) și
+`portfolio: false` (ascuns pe otniel-iacob.com).
 
 Starea „Online / Indisponibil” vine din `.github/workflows/status.yml`: la 30 de minute verifică fiecare `liveUrl` și
 publică `status.json` pe branch-ul `status`. GitHub oprește workflow-urile programate după 60 de zile fără commit-uri.

@@ -6,8 +6,20 @@ const STATUS_LABELS: Record<ProjectStatus, string> = {
   live: 'Live',
   beta: 'Beta',
   wip: 'In progress',
+  completed: 'Completed',
   archived: 'Archived',
 };
+
+/** How many technology chips the card shows before collapsing the rest into "+N". */
+const MAX_TAGS = 6;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2025-11" → "Nov 2025". Formatted by hand: no timezone shifts, no locale data. */
+function formatMonth(value: string): string {
+  const [year, month] = value.split('-').map(Number);
+  return month >= 1 && month <= 12 ? `${MONTHS[month - 1]} ${year}` : String(year);
+}
 
 @Component({
   selector: 'app-project-card',
@@ -26,4 +38,19 @@ export class ProjectCard {
     const status = this.project().status;
     return status && status !== 'live' ? STATUS_LABELS[status] : null;
   });
+
+  protected readonly title = computed(() => this.project().title || this.project().name);
+
+  /** "Nov 2025 – Oct 2026", "Mar 2026 – present", or null when there is no start date. */
+  protected readonly period = computed(() => {
+    const { startDate, endDate } = this.project();
+    if (!startDate) return null;
+    const start = formatMonth(startDate);
+    if (!endDate) return `${start} – present`;
+    const end = formatMonth(endDate);
+    return start === end ? start : `${start} – ${end}`;
+  });
+
+  protected readonly visibleTags = computed(() => this.project().technologies.slice(0, MAX_TAGS));
+  protected readonly hiddenTags = computed(() => this.project().technologies.slice(MAX_TAGS));
 }

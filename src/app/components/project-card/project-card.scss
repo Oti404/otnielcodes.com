@@ -176,6 +176,77 @@
   }
 }
 
+.card__period {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+// „What I built”: închis implicit, ca toate cardurile să rămână la aceeași înălțime vizuală.
+.card__details {
+  margin: -0.5rem 0 1.25rem;
+  font-size: 0.9rem;
+
+  summary {
+    width: fit-content;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--neon-pink);
+    }
+  }
+
+  ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--text-desc);
+    line-height: 1.55;
+  }
+
+  li + li {
+    margin-top: 0.4rem;
+  }
+
+  li::marker {
+    color: var(--accent);
+  }
+}
+
+.card__team {
+  margin: 0 0 1rem;
+  color: var(--text-desc);
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.card__team-label {
+  margin-right: 0.35rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
 .card__tags {
   display: flex;
   flex-wrap: wrap;
@@ -201,6 +272,11 @@
   li:nth-child(5n + 3) { --chip: var(--neon-green); }
   li:nth-child(5n + 4) { --chip: var(--neon-amber); }
   li:nth-child(5n + 5) { --chip: var(--neon-purple); }
+
+  li.card__tags-more {
+    --chip: var(--text-muted);
+    cursor: help;
+  }
 }
 
 .card__links {

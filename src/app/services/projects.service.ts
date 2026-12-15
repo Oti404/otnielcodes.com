@@ -15,7 +15,8 @@ export class ProjectsService {
 
   readonly state = toSignal(
     this.http.get<Project[]>('assets/projects.json').pipe(
-      map((projects): ProjectsState => ({ status: 'ready', projects })),
+      // Fișierul e comun cu otniel-iacob.com; aici apar doar proiectele găzduite în catalog.
+      map((all): ProjectsState => ({ status: 'ready', projects: all.filter((p) => p.catalog !== false) })),
       catchError(() => of<ProjectsState>({ status: 'error' })),
     ),
     { initialValue: { status: 'loading' } as ProjectsState },
