@@ -5,8 +5,8 @@ import { LiveCheck, Project, ProjectStatus } from '../../models/project';
 const STATUS_LABELS: Record<ProjectStatus, string> = {
   live: 'Live',
   beta: 'Beta',
-  wip: 'În lucru',
-  archived: 'Arhivat',
+  wip: 'In progress',
+  archived: 'Archived',
 };
 
 @Component({
@@ -21,7 +21,7 @@ export class ProjectCard {
   readonly check = input<LiveCheck | null>(null);
   readonly checkedAt = input<string | null>(null);
 
-  /** Eticheta de stadiu apare doar când proiectul nu e pur și simplu „live”. */
+  /** The status badge only shows when the project is not simply "live". */
   protected readonly statusLabel = computed(() => {
     const status = this.project().status;
     return status && status !== 'live' ? STATUS_LABELS[status] : null;

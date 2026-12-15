@@ -1,7 +1,7 @@
 [
   {
     "name": "warren",
-    "description": "Aplicație Android care îi arată părintelui când feed-ul copilului de pe TikTok, YouTube Shorts sau Instagram Reels alunecă spre conținut îngrijorător. Analiza se face pe telefon, iar alertele sunt criptate end-to-end. Proiect de echipă care a câștigat locul 2 la Hermes Hackathon.",
+    "description": "Android app that shows parents when their child's TikTok, YouTube Shorts or Instagram Reels feed drifts toward worrying content. Analysis runs on the phone and alerts are end-to-end encrypted. Team project that won 2nd place at the Hermes Hackathon.",
     "technologies": [
       "Kotlin",
       "Jetpack Compose",
@@ -12,11 +12,11 @@
     "repoUrl": "https://github.com/Shaulinii/Warren",
     "image": "assets/projects/warren.webp",
     "status": "live",
-    "award": "Locul 2 · Hermes Hackathon"
+    "award": "2nd place · Hermes Hackathon"
   },
   {
     "name": "neurovibe",
-    "description": "Platformă de învățare care transformă lecțiile în texte clare, audio și activități, cu ajutorul unui model AI. Proiect de echipă.",
+    "description": "Learning platform that uses an AI model to turn lessons into clear text, audio and activities. Team project.",
     "technologies": [
       "React",
       "FastAPI",
@@ -30,7 +30,7 @@
   },
   {
     "name": "barkbyte",
-    "description": "Comunitate pentru proprietarii de câini din Cluj-Napoca: playdate-uri, plimbări în grup, chat, harta locurilor dog-friendly și evidența îngrijirii. Proiect de echipă (8 studenți).",
+    "description": "Community for dog owners in Cluj-Napoca: playdates, group walks, chat, a map of dog-friendly places and care tracking. Team project (8 students).",
     "technologies": [
       "Angular",
       "Express",
@@ -44,7 +44,7 @@
   },
   {
     "name": "wearwise",
-    "description": "Marketplace de haine second-hand cu swipe: un model AI verifică fiecare poză urcată și recunoaște tipul hainei. Semifinalist la Innovation Labs 2026.",
+    "description": "Swipe-based second-hand clothing marketplace: an AI model checks every uploaded photo and recognizes the type of garment. Innovation Labs 2026 semifinalist.",
     "technologies": [
       "Expo (React Native Web)",
       "Express",
@@ -59,7 +59,7 @@
   },
   {
     "name": "car-world-mhp",
-    "description": "Aplicație web full-stack pentru lumea auto: catalog, căutare și conturi de utilizator.",
+    "description": "Full-stack web app for the car world: catalog, search and user accounts.",
     "technologies": [
       "Angular",
       "Node.js",
@@ -72,7 +72,7 @@
   },
   {
     "name": "tablouri-bidimensionale",
-    "description": "Primul meu site, făcut în liceu: o lecție despre matrice, de la teorie și operații la probleme de BAC în C++.",
+    "description": "My first website, built in high school: a lesson on matrices, from theory and operations to Romanian baccalaureate (BAC) problems in C++.",
     "technologies": [
       "HTML",
       "CSS",

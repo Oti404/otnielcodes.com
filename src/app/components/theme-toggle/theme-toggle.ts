@@ -13,7 +13,7 @@ import { ThemeService } from '../../services/theme.service';
       (click)="themeService.toggle()"
     >
       @if (isDark()) {
-        <!-- soare -->
+        <!-- sun -->
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
           <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8" />
           <path
@@ -24,7 +24,7 @@ import { ThemeService } from '../../services/theme.service';
           />
         </svg>
       } @else {
-        <!-- lună -->
+        <!-- moon -->
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
           <path
             d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
@@ -59,6 +59,6 @@ export class ThemeToggle {
   protected readonly themeService = inject(ThemeService);
   protected readonly isDark = computed(() => this.themeService.theme() === 'dark');
   protected readonly label = computed(() =>
-    this.isDark() ? 'Comută la tema luminoasă' : 'Comută la tema întunecată',
+    this.isDark() ? 'Switch to light theme' : 'Switch to dark theme',
   );
 }

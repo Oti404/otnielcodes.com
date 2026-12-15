@@ -1,40 +1,40 @@
-<a class="skip-link" href="#proiecte">Sari la proiecte</a>
+<a class="skip-link" href="#projects">Skip to projects</a>
 
 <header class="site-header container">
-  <a class="brand" href="/" aria-label="otnielcodes.com, pagina principală">otnielcodes<span>.com</span></a>
+  <a class="brand" href="/" aria-label="otnielcodes.com, home page">otnielcodes<span>.com</span></a>
   <app-theme-toggle />
 </header>
 
 <main>
   <section class="hero container" aria-labelledby="hero-title">
-    <p class="hero__eyebrow">// catalog de proiecte</p>
+    <p class="hero__eyebrow">// project catalog</p>
     <h1 id="hero-title" class="hero__title">
-      Aplicații construite de <span class="hero__name">Otniel Iacob</span>
+      Apps built by <span class="hero__name">Otniel Iacob</span>
     </h1>
     <p class="hero__lead">
-      Fiecare proiect de aici rulează live pe un subdomeniu <code>otnielcodes.com</code>.
-      Alege unul și încearcă-l, sau aruncă o privire în cod.
+      Every project here runs live on an <code>otnielcodes.com</code> subdomain.
+      Pick one and try it, or take a look at the code.
     </p>
     <div class="hero__links">
       <a class="btn btn--primary" [href]="links.site" target="_blank" rel="noopener noreferrer">
-        Despre mine<span class="visually-hidden"> (se deschide într-o filă nouă)</span>
+        About me<span class="visually-hidden"> (opens in a new tab)</span>
       </a>
       <a class="btn" [href]="links.github" target="_blank" rel="noopener noreferrer">
-        GitHub<span class="visually-hidden"> (se deschide într-o filă nouă)</span>
+        GitHub<span class="visually-hidden"> (opens in a new tab)</span>
       </a>
     </div>
   </section>
 
-  <section id="proiecte" class="projects container" aria-labelledby="projects-title" tabindex="-1">
-    <h2 id="projects-title" class="section-title">Proiecte</h2>
+  <section id="projects" class="projects container" aria-labelledby="projects-title" tabindex="-1">
+    <h2 id="projects-title" class="section-title">Projects</h2>
 
     @switch (projects().status) {
       @case ('loading') {
-        <p class="projects__status" role="status">Se încarcă proiectele…</p>
+        <p class="projects__status" role="status">Loading projects…</p>
       }
       @case ('error') {
         <p class="projects__status" role="alert">
-          Lista de proiecte nu a putut fi încărcată. Încearcă din nou mai târziu.
+          The project list could not be loaded. Please try again later.
         </p>
       }
       @case ('ready') {
@@ -50,7 +50,7 @@
                 />
               </li>
             } @empty {
-              <li class="projects__status">Încă nu există proiecte publicate.</li>
+              <li class="projects__status">No projects published yet.</li>
             }
           </ul>
         }
@@ -62,16 +62,16 @@
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <p class="site-footer__brand">otnielcodes<span>.com</span></p>
-    <nav aria-label="Linkuri externe">
+    <nav aria-label="External links">
       <ul>
         <li>
           <a [href]="links.site" target="_blank" rel="noopener noreferrer">
-            otniel-iacob.com<span class="visually-hidden"> (se deschide într-o filă nouă)</span>
+            otniel-iacob.com<span class="visually-hidden"> (opens in a new tab)</span>
           </a>
         </li>
         <li>
           <a [href]="links.github" target="_blank" rel="noopener noreferrer">
-            github.com/Oti404<span class="visually-hidden"> (se deschide într-o filă nouă)</span>
+            github.com/Oti404<span class="visually-hidden"> (opens in a new tab)</span>
           </a>
         </li>
       </ul>
