@@ -1,83 +1,204 @@
 [
   {
     "name": "warren",
-    "description": "Android app that shows parents when their child's TikTok, YouTube Shorts or Instagram Reels feed drifts toward worrying content. Analysis runs on the phone and alerts are end-to-end encrypted. Team project that won 2nd place at the Hermes Hackathon.",
-    "technologies": [
-      "Kotlin",
-      "Jetpack Compose",
-      "AccessibilityService",
-      "E2E (ECDH + AES-GCM)"
+    "title": "Warren",
+    "description": "Android app that shows parents when their child's TikTok, YouTube Shorts or Instagram Reels feed drifts toward worrying content. Analysis runs on the phone and alerts are end-to-end encrypted.",
+    "details": [
+      "Project manager for a 5-person team at the Hermes Hackathon.",
+      "Reads only the text of each post (creator, caption, hashtags) through an AccessibilityService and classifies it on the child's phone: no screenshots, no images, no messages.",
+      "Alerts on sustained drift, not a single video: a risk category has to rise for 3 days in a row against a 5-day baseline.",
+      "Keys are exchanged by QR pairing; messages use ECDH P-256, HKDF and AES-256-GCM, so the relay server only moves envelopes it cannot open.",
+      "19 Gradle modules wired by hand, with the core logic in pure Kotlin, testable without a phone."
     ],
+    "technologies": ["Kotlin", "Jetpack Compose", "Room", "AccessibilityService", "E2E (ECDH + AES-GCM)"],
     "liveUrl": "https://warren.otnielcodes.com",
     "repoUrl": "https://github.com/Shaulinii/Warren",
     "image": "assets/projects/warren.webp",
     "status": "live",
-    "award": "2nd place · Hermes Hackathon"
+    "award": "2nd place · Hermes Hackathon",
+    "startDate": "2026-11",
+    "endDate": "2026-11",
+    "contributors": [
+      { "name": "Gabriel Feraru", "url": "https://www.linkedin.com/in/gabriel-feraru/" },
+      { "name": "George Dumiter", "url": "https://www.linkedin.com/in/george-dumiter-647a9a3b5/" },
+      { "name": "Sebastian Jiglău", "url": "https://www.linkedin.com/in/sebastian-jiglau-24bb09392/" },
+      { "name": "Dodu Daniel", "url": "https://www.linkedin.com/in/dodu-daniel-658214392/" }
+    ]
   },
   {
     "name": "neurovibe",
+    "title": "NeuroVibe",
     "description": "Learning platform that uses an AI model to turn lessons into clear text, audio and activities. Team project.",
-    "technologies": [
-      "React",
-      "FastAPI",
-      "PostgreSQL",
-      "Gemini"
-    ],
+    "technologies": ["React", "FastAPI", "PostgreSQL", "Gemini"],
     "liveUrl": "https://neurovibe.otnielcodes.com",
     "repoUrl": "https://github.com/DTAboss/NeuroVibe",
     "image": "assets/projects/neurovibe.webp",
-    "status": "live"
+    "status": "live",
+    "startDate": "2026-10",
+    "contributors": [
+      { "name": "Denis Tirnavean" },
+      { "name": "Andrada Sigmirean" },
+      { "name": "Alexia Szabo" },
+      { "name": "Carina Sturza" },
+      { "name": "Antonie Simiraș" },
+      { "name": "Patrik Tanasoiu" },
+      { "name": "Teodor Timofte" },
+      { "name": "Yanira Herman" }
+    ]
   },
   {
     "name": "barkbyte",
+    "title": "BarkByte",
     "description": "Community for dog owners in Cluj-Napoca: playdates, group walks, chat, a map of dog-friendly places and care tracking. Team project (8 students).",
+    "details": [
+      "Project manager for an 8-person team in the Collective Project course (UBB Cluj, year 3).",
+      "Set up the monorepo (Angular frontend, Express API, Prisma, Docker Compose) and the team workflow: feature branches, pull requests with at least one review."
+    ],
     "technologies": [
       "Angular",
+      "TypeScript",
+      "Node.js",
       "Express",
       "Prisma",
-      "PostgreSQL"
+      "PostgreSQL",
+      "JWT",
+      "Docker Compose",
+      "Nginx"
     ],
     "liveUrl": "https://barkbyte.otnielcodes.com",
     "repoUrl": "https://github.com/Oti404/proiect_colectiv_g02_c",
     "image": "assets/projects/barkbyte.webp",
-    "status": "live"
+    "status": "live",
+    "startDate": "2026-10",
+    "contributors": [
+      { "name": "Tibi" },
+      { "name": "Gabriel F." },
+      { "name": "Gabriel G." },
+      { "name": "Sebastian" },
+      { "name": "Cătălin" },
+      { "name": "Dan" },
+      { "name": "Vlad" }
+    ]
   },
   {
     "name": "wearwise",
-    "description": "Swipe-based second-hand clothing marketplace: an AI model checks every uploaded photo and recognizes the type of garment. Innovation Labs 2026 semifinalist.",
+    "title": "WearWise",
+    "description": "Swipe-based second-hand clothing marketplace: an AI model checks every uploaded photo and recognizes the type of garment.",
+    "details": [
+      "Cross-platform marketplace for buying and reselling clothes, with follows, a feed, ratings and location-based listings.",
+      "AI clothing classification from photos (CLIP).",
+      "Led development from idea to deployment: architecture, coding standards and team workflow."
+    ],
     "technologies": [
-      "Expo (React Native Web)",
+      "React Native (Expo)",
+      "TypeScript",
+      "Node.js",
       "Express",
       "PostgreSQL + pgvector",
-      "PyTorch (CLIP)"
+      "PyTorch (CLIP)",
+      "Drizzle ORM",
+      "Zod",
+      "Zustand",
+      "Docker",
+      "GitHub Actions",
+      "Hugging Face Spaces"
     ],
     "liveUrl": "https://wearwise.otnielcodes.com",
     "repoUrl": "https://github.com/Oti404/wearwise",
     "image": "assets/projects/wearwise.webp",
     "status": "live",
-    "award": "Semifinalist · Innovation Labs 2026"
+    "award": "Semifinalist · Innovation Labs 2026",
+    "startDate": "2026-03",
+    "contributors": [
+      { "name": "Robert Hatos", "url": "https://www.linkedin.com/in/robert-hatos-251598378/" },
+      { "name": "George Dumiter", "url": "https://www.linkedin.com/in/george-dumiter-647a9a3b5/" },
+      { "name": "Carina Faur", "url": "https://www.linkedin.com/in/carina-faur/" },
+      { "name": "Mara Dorhoi", "url": "https://www.linkedin.com/in/mara-dorhoi-1a32033b5/" }
+    ]
   },
   {
     "name": "car-world-mhp",
-    "description": "Full-stack web app for the car world: catalog, search and user accounts.",
+    "title": "Car World",
+    "description": "Car management platform started in the MHP (a Porsche company) technical workshop: inventory management and a car configurator.",
+    "details": [
+      "Rebuilt and extended the workshop project from scratch: defined the structure, planned it in stages and designed it to scale.",
+      "Turned it from a dependent system into a self-contained one, containerised with Docker.",
+      "Deployed behind Nginx and Caddy reverse proxies, with CI/CD through GitHub Actions and GHCR."
+    ],
     "technologies": [
       "Angular",
       "Node.js",
-      "PostgreSQL"
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Docker",
+      "Nginx",
+      "Caddy",
+      "GitHub Actions",
+      "GHCR"
     ],
     "liveUrl": "https://carworld.otnielcodes.com",
     "repoUrl": "https://github.com/Oti404/car-world",
     "image": "assets/projects/carworld.webp",
-    "status": "live"
+    "status": "live",
+    "startDate": "2025-11",
+    "endDate": "2026-10",
+    "contributors": [{ "name": "MHP - A Porsche Company" }]
+  },
+  {
+    "name": "smart-city-parking",
+    "title": "Smart City Parking System",
+    "description": "Parking management prototype from the TEDIHT hackathon: OCR reads license plates and checks them against active subscriptions.",
+    "details": [
+      "Detects cars in a parking lot with OCR and matches each plate against a subscription database.",
+      "Replaced a manual verification process and applied the matching penalties automatically."
+    ],
+    "technologies": ["Angular", "Python", "OCR"],
+    "status": "completed",
+    "startDate": "2026-02",
+    "endDate": "2026-04",
+    "contributors": [
+      { "name": "Robert Hatos", "url": "https://www.linkedin.com/in/robert-hatos-251598378/" },
+      { "name": "Gabriel Pașca" }
+    ],
+    "catalog": false
+  },
+  {
+    "name": "personal-portfolio",
+    "title": "Personal Portfolio",
+    "description": "This site, otniel-iacob.com: portfolio and sandbox for DevSecOps practices and automation.",
+    "details": [
+      "Monorepo with an Angular frontend, an Express API and PostgreSQL through Prisma, with shared TypeScript types and Zod schemas.",
+      "Admin panel and Adventures, a travel journal with Google sign-in, Cloudinary uploads and web push notifications.",
+      "Runs in Docker Compose on AWS EC2 behind Nginx, deployed by GitHub Actions on every push to main."
+    ],
+    "technologies": [
+      "Angular 21",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Zod",
+      "Docker Compose",
+      "Nginx",
+      "AWS EC2",
+      "GitHub Actions"
+    ],
+    "liveUrl": "https://otniel-iacob.com",
+    "status": "wip",
+    "startDate": "2026-05",
+    "catalog": false
   },
   {
     "name": "tablouri-bidimensionale",
-    "description": "My first website, built in high school: a lesson on matrices, from theory and operations to Romanian baccalaureate (BAC) problems in C++.",
-    "technologies": [
-      "HTML",
-      "CSS",
-      "JavaScript"
+    "title": "2D Arrays Educational Platform",
+    "description": "My first website: a lesson on matrices, from theory and operations to Romanian baccalaureate (BAC) problems in C++.",
+    "details": [
+      "Interactive lessons on matrix algorithms and data structures.",
+      "Built for the Professional Competence Certificate."
     ],
+    "technologies": ["HTML", "CSS", "JavaScript", "C++"],
     "liveUrl": "https://matrix.otnielcodes.com",
     "repoUrl": "https://github.com/Oti404/website-tablouri_bidimensionale",
     "image": "assets/projects/matrix.webp",

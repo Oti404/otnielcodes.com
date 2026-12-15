@@ -86,3 +86,34 @@ jobs:
           # Serverul decide proiectul (din cheie); noi trimitem doar SHA-ul și compose-ul.
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             "deploy@$host" "$GITHUB_SHA" < docker-compose.yml
+
+      # otniel-iacob.com reads projects.json from this site (1h cache). Once the new file is
+      # live, tell it to reload now. Never fails the deploy: on error the cache catches up.
+      # Secret needed: PROJECTS_REFRESH_SECRET (same value as in Oti404/portofoliu-personal-website).
+      - name: Refresh projects on otniel-iacob.com
+        continue-on-error: true
+        env:
+          PROJECTS_REFRESH_SECRET: ${{ secrets.PROJECTS_REFRESH_SECRET }}
+          CATALOG_URL: https://otnielcodes.com/assets/projects.json
+          HOOK_URL: https://otniel-iacob.com/api/hooks/projects-refresh
+        run: |
+          set -uo pipefail
+          if [ -z "$PROJECTS_REFRESH_SECRET" ]; then
+            echo "::warning::PROJECTS_REFRESH_SECRET not set; otniel-iacob.com will pick up changes within 1h."
+            exit 0
+          fi
+          want=$(jq -cS . src/assets/projects.json)
+          live=""
+          for i in $(seq 1 18); do
+            live=$(curl -fsS -H 'Cache-Control: no-cache' "$CATALOG_URL?v=$GITHUB_SHA" | jq -cS . 2>/dev/null || true)
+            [ "$live" = "$want" ] && break
+            sleep 10
+          done
+          if [ "$live" != "$want" ]; then
+            echo "::warning::$CATALOG_URL does not serve the new projects.json after 3 min; skipping refresh."
+            exit 1
+          fi
+          printf 'Authorization: Bearer %s\n' "$PROJECTS_REFRESH_SECRET" \
+            | curl -fsS --max-time 20 -X POST -H @- "$HOOK_URL" \
+            || { echo "::warning::Refresh hook failed; otniel-iacob.com will pick up changes within 1h."; exit 1; }
+          echo
